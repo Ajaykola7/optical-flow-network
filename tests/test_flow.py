@@ -133,7 +133,7 @@ class Network(unittest.TestCase):
             shift = torch.randint(-6, 7, (n, 2), generator=g)
             moved = torch.stack([torch.roll(im, (int(dy), int(dx)), (1, 2)) for im, (dx, dy) in zip(image, shift)])
             return image, moved, shift.float().view(n, 2, 1, 1).expand(n, 2, 64, 64)
-        for _ in range(100):
+        for _ in range(200):                                                         # by 100 steps it has only begun to learn
             a, b, truth = batch(6)
             loss = networks.sequence_loss(model(a, b, 4), truth)
             optimiser.zero_grad()
