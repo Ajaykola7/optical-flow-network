@@ -11,7 +11,7 @@ better on pixels that move less than 15 pixels and much worse on the fastest one
 
 ## Results
 
-Each network was trained for 6,000 steps of 16 scenes on an Apple M3 Pro: 89 minutes for the refiner, 59 for the
+Each network was trained for 6,000 steps of 16 scenes on a laptop: 89 minutes for the refiner, 59 for the
 refiner with one correlation level and 10 for the direct network. All were then tested on 500 new scenes built from
 700 pet photos that training never used, on the same scenes with the motion doubled, and on 150 pairs of frames from a
 KITTI drive. The error is the end-point error: the distance in pixels between the motion found and the true motion,
@@ -74,7 +74,7 @@ The refiner was trained with 8 refinement steps; at test time it can take any nu
   training run could not (0.62 against 0.60 pixels, 4.20 against 4.47 on real driving) and halved the run time. At
   this frame size the single level already looks up to 12 pixels around the current guess at every step, and the guess
   moves.
-- **The classical methods are much faster.** One 128 x 128 pair takes the refiner 41 ms on the M3 Pro's GPU with 8
+- **The classical methods are much faster.** One 128 x 128 pair takes the refiner 41 ms on the laptop's GPU with 8
   steps, the one-level refiner 20 ms and the direct network 2.3 ms. DIS takes 1.7 ms and Farneback 2.1 ms on the CPU.
 
 ![Flow found on four new scenes; colour gives the direction of motion and its strength the speed](docs/examples.png)
