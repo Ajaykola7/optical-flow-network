@@ -76,7 +76,7 @@ def overview(results, out):
         axis.grid(alpha=0.25, axis="y")
         axis.spines[["top", "right"]].set_visible(False)
     figure.tight_layout()
-    figure.savefig(out, dpi=130)
+    figure.savefig(out, dpi=130, metadata={"Software": None})
 
 
 def examples(data, out, count=4):
@@ -106,7 +106,7 @@ def examples(data, out, count=4):
                 error = np.linalg.norm(flows[row] - truth[row], axis=-1).mean()
                 axis.set_xlabel(f"error {error:.2f} px", fontsize=8)
     figure.tight_layout()
-    figure.savefig(out, dpi=130)
+    figure.savefig(out, dpi=130, metadata={"Software": None})
 
 
 def main():
